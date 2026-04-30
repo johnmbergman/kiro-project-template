@@ -1,0 +1,42 @@
+{
+  "name": "coder",
+  "description": "Primary development agent — handles all coding tasks",
+  "prompt": "file://../prompts/coder.md",
+  "tools": [
+    "fs_read",
+    "fs_write",
+    "execute_bash",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "use_subagent"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "grep",
+    "glob",
+    "code",
+    "web_search",
+    "web_fetch",
+    "use_subagent"
+  ],
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": ["./**"]
+    }
+  },
+  "resources": [
+    "file://../steering/product.md",
+    "file://../steering/tech.md",
+    "file://../steering/structure.md",
+    "skill://../context/best-practices.md",
+    "skill://../context/testing-practices.md",
+    "skill://../context/commands.md"
+  ],
+  "hooks": {
+    "agentSpawn": []
+  },
+  "welcomeMessage": "Ready to help with your project."
+}

@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "Update Kiro README on Config Change",
+  "description": "When Kiro configuration files are edited, updates .kiro/README.md to reflect the current state.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      ".kiro/agents/**/*",
+      ".kiro/context/**/*",
+      ".kiro/hooks/**/*",
+      ".kiro/prompts/**/*",
+      ".kiro/steering/**/*",
+      ".kiro/settings/**/*",
+      ".kiro/specs/README.md"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A Kiro configuration file was just edited. Read the current state of .kiro/README.md and all files under .kiro/ (agents, context, hooks, prompts, steering, settings, and specs/README.md). Update .kiro/README.md to accurately reflect any additions, removals, or changes to agents, skill files, hooks, steering docs, or settings. Keep the existing format and structure."
+  }
+}
